@@ -1,0 +1,39 @@
+{
+  "name": "mcc5967-chargeback-templates",
+  "version": "1.0.0",
+  "description": "Open-source MCC 5967 digital creator chargeback rebuttal templates, Visa Compelling Evidence 3.0 (10.4) & Mastercard 4837/4853 dispute packet generator, and friendly-fraud risk scorer.",
+  "type": "module",
+  "main": "./src/index.mjs",
+  "types": "./src/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./src/index.d.ts",
+      "default": "./src/index.mjs"
+    },
+    "./reason-codes.json": "./data/reason-codes.json"
+  },
+  "files": [
+    "src/",
+    "data/",
+    "templates/",
+    "README.md",
+    "LICENSE"
+  ],
+  "scripts": {
+    "test": "node --test ./test/templates.test.mjs"
+  },
+  "keywords": [
+    "chargeback",
+    "friendly-fraud",
+    "mcc-5967",
+    "visa-10-4",
+    "compelling-evidence-3",
+    "mastercard-4837",
+    "dispute-template",
+    "creator-economy",
+    "fankare"
+  ],
+  "homepage": "https://fankare.vip/chargebacks",
+  "author": "Aurora Interactive (https://fankare.vip)",
+  "license": "MIT"
+}

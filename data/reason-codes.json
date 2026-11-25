@@ -1,0 +1,337 @@
+[
+  {
+    "slug": "visa-10-4-other-fraud-card-absent",
+    "network": "Visa",
+    "code": "10.4",
+    "title": "Visa Reason Code 10.4: Other Fraud — Card-Absent Environment",
+    "category": "Fraud / Friendly Fraud",
+    "summary": "The single most common chargeback code weaponized against digital content creators. The cardholder claims they did not authorize an online subscription or PPV unlock.",
+    "creatorWinRateBenchmark": "42%–68% with Visa CE 3.0 digital logs (under 15% without logs)",
+    "responseDeadlineDays": 20,
+    "disputeFeeRange": "$15–$25 processor dispute fee",
+    "whatHappened": "A subscriber (or someone with access to their card) completed a card-not-present checkout for a digital subscription, tip, or PPV message and later told their issuing bank the charge was 'unauthorized.' Under Visa Compelling Evidence 3.0 (CE 3.0), merchants win decisively if they link two prior undisputed transactions (120–365 days old) sharing IP address, device ID, account email, or billing address with the disputed charge.",
+    "compellingEvidence": [
+      "Account registration timestamp, verified email address, and login IP address matching cardholder geolocation",
+      "At least two historical undisputed transactions >120 days old sharing device fingerprint + IP/account ID (Visa CE 3.0)",
+      "3D Secure 2.0 (3DS2) authentication cryptogram or AVS/CVV match confirmation",
+      "Timestamped server logs proving the subscriber opened, streamed, or downloaded the unlocked media after purchase",
+      "Direct message transcript showing active post-purchase conversation or custom request fulfillment"
+    ],
+    "rebuttalTemplate": "This Visa 10.4 Card-Absent dispute constitutes first-party friendly fraud under MCC 5967. The cardholder authenticated into an established account, passed AVS/CVV checks, and actively streamed/unlocked digital media from matching IP and device identifiers. Attached server access logs and prior undisputed billing history satisfy Visa Compelling Evidence requirements confirming cardholder participation and benefit.",
+    "preventionSteps": [
+      "Enforce 3D Secure (3DS2) on high-ticket PPV unlocks ($50+) and first-time international cards",
+      "Maintain continuous IP + device-fingerprint logs across subscription renewals",
+      "Include your billing descriptor reminder in automated Welcome DMs so subscribers recognize bank statements"
+    ]
+  },
+  {
+    "slug": "visa-13-1-merchandise-services-not-received",
+    "network": "Visa",
+    "code": "13.1",
+    "title": "Visa Reason Code 13.1: Digital Services Not Received",
+    "category": "Consumer Dispute",
+    "summary": "Cardholder admits making the purchase on a creator platform, claims the custom video, PPV unlock, or subscription access was never delivered.",
+    "creatorWinRateBenchmark": "65%–80% with timestamped delivery & view logs",
+    "responseDeadlineDays": 20,
+    "disputeFeeRange": "$15–$25",
+    "whatHappened": "Unlike fraud codes, the buyer acknowledges authorizing the payment, claiming you failed to deliver the promised digital content (for example, an unfulfilled custom commission or locked vault access).",
+    "compellingEvidence": [
+      "Exact UTC timestamp when the PPV message, custom video, or subscription feed unlocked",
+      "Media CDN byte-delivery / playback logs proving the cardholder viewed or downloaded the file",
+      "Screenshots of the DM thread showing delivery of the custom request and buyer acknowledgment ('thank you', 'love it', heart reaction)",
+      "Published turnaround-time terms displayed prior to custom order payment"
+    ],
+    "rebuttalTemplate": "The cardholder authorized payment for digital access/custom media, which was delivered in full on the platform prior to the dispute date. Attached Exhibits A–C document exact UTC delivery timestamps, CDN media view/playback logs from the subscriber's authenticated session, and direct message confirmation of receipt.",
+    "preventionSteps": [
+      "Always state custom video delivery windows clearly in writing inside platform DMs (e.g., 'Delivered within 7 business days')",
+      "Never deliver paid custom files off-platform (Telegram/Dropbox/Google Drive) where the billing platform cannot verify delivery logs",
+      "Prompt a quick emoji or reply confirmation in DMs right after sending high-value customs"
+    ]
+  },
+  {
+    "slug": "visa-13-2-cancelled-recurring-transaction",
+    "network": "Visa",
+    "code": "13.2",
+    "title": "Visa Reason Code 13.2: Cancelled Recurring Subscription",
+    "category": "Subscription Renewal",
+    "summary": "Subscriber disputes an automatic monthly rebill, claiming they previously cancelled auto-renew or were not notified of recurring billing.",
+    "creatorWinRateBenchmark": "55%–75% with checkout auto-renew disclosure + post-rebill login proof",
+    "responseDeadlineDays": 20,
+    "disputeFeeRange": "$15–$25",
+    "whatHappened": "A fan forgot auto-renew was toggled on, saw the monthly charge hit their statement, and filed a 13.2 dispute claiming they had cancelled—or continued viewing posts after the renewal date before disputing.",
+    "compellingEvidence": [
+      "Checkout UI screenshot proving explicit opt-in to monthly recurring billing and visible cancellation instructions",
+      "Subscription ledger proving no cancellation request occurred prior to the rebill timestamp",
+      "Post-renewal activity logs showing the subscriber logged in, liked posts, or watched media AFTER the disputed renewal charge"
+    ],
+    "rebuttalTemplate": "At initial enrollment, the cardholder explicitly consented to recurring monthly billing with one-click self-service cancellation available 24/7 in Account Settings. Platform audit logs confirm zero cancellation action prior to the renewal timestamp, AND session logs prove the cardholder continued accessing subscriber-only media after the renewal processed.",
+    "preventionSteps": [
+      "Display clear 'Cancel anytime in 1 click from Settings; completed billing cycles are non-refundable' language in your profile bio",
+      "Post consistently so returning subscribers see fresh value rather than feeling 'ghost-billed'"
+    ]
+  },
+  {
+    "slug": "visa-13-3-not-as-described",
+    "network": "Visa",
+    "code": "13.3",
+    "title": "Visa Reason Code 13.3: Digital Content Not as Described",
+    "category": "Buyer's Remorse / PPV Dispute",
+    "summary": "Classic PPV 'buyer's remorse' dispute where a subscriber unlocks a locked message or feed, views everything, and claims the content was misleading.",
+    "creatorWinRateBenchmark": "60%–78% when PPV captions accurately state media length & contents",
+    "responseDeadlineDays": 20,
+    "disputeFeeRange": "$15–$25",
+    "whatHappened": "A buyer unlocked a Pay-Per-View bundle or high-priced subscription expecting something different (often triggered by vague 'clickbait' PPV captions) and told their bank the digital product did not match the description.",
+    "compellingEvidence": [
+      "Verbatim PPV caption/teaser text showing accurate disclosure of photo count, video runtime, and content boundaries",
+      "Proof that delivered media matches every objective metric stated in the caption (e.g., '12-minute 4K video + 8 photos')",
+      "Terms of Service clause agreed to at signup stating digital media unlocks are final once accessed",
+      "Logs showing repeated views or zero prior support contact before filing a bank chargeback"
+    ],
+    "rebuttalTemplate": "The delivered digital asset matched every objective specification disclosed prior to purchase (exact runtime, media count, and preview tags). Subjective buyer's remorse after consuming non-returnable digital media does not qualify under Visa Reason Code 13.3.",
+    "preventionSteps": [
+      "Always include exact runtime ('08:45 video'), photo count, and clear SFW/NSFW scope labels on every locked PPV message",
+      "Avoid ambiguous 'surprise unlock' captions on high-ticket ($40+) DMs—specificity wins 13.3 disputes every time"
+    ]
+  },
+  {
+    "slug": "mastercard-4837-no-cardholder-authorization",
+    "network": "Mastercard",
+    "code": "4837",
+    "title": "Mastercard Reason Code 4837: No Cardholder Authorization",
+    "category": "Fraud / Friendly Fraud",
+    "summary": "Mastercard's primary unauthorized-transaction code used in card-not-present friendly fraud against adult and creator subscriptions.",
+    "creatorWinRateBenchmark": "38%–62% (85%+ when Mastercard Identity Check / 3DS2 was used)",
+    "responseDeadlineDays": 30,
+    "disputeFeeRange": "$15–$35",
+    "whatHappened": "The Mastercard holder reported the charge as unauthorized fraud. If 3DS2 (Mastercard Identity Check) was used at checkout, liability shifts to the issuing bank; otherwise, you must prove historical device/IP continuity and post-purchase consumption.",
+    "compellingEvidence": [
+      "Mastercard Identity Check (3DS2) ECI/AAV authentication record for liability shift",
+      "Device fingerprint, IP geolocation, and email verification linking cardholder to prior undisputed charges",
+      "Authenticated session playback logs proving immediate consumption of unlocked creator content"
+    ],
+    "rebuttalTemplate": "Transaction was completed by a verified account holder matching historical undisputed billing sessions, IP geolocation, and device telemetry. Digital services under MCC 5967 were immediately accessed and consumed by the authenticated account.",
+    "preventionSteps": [
+      "Use platforms that enforce 3DS2 / Mastercard Identity Check on new cards and high-value tips",
+      "Block VPN/datacenter proxy checkouts combined with mismatched card-issuing countries"
+    ]
+  },
+  {
+    "slug": "mastercard-4853-cardholder-dispute",
+    "network": "Mastercard",
+    "code": "4853",
+    "title": "Mastercard Reason Code 4853: Cardholder Dispute (Goods/Services)",
+    "category": "Consumer Dispute",
+    "summary": "Umbrella Mastercard dispute code covering non-delivery, cancelled recurring subscriptions, and 'not as described' PPV claims.",
+    "creatorWinRateBenchmark": "58%–75% with structured delivery + caption documentation",
+    "responseDeadlineDays": 30,
+    "disputeFeeRange": "$15–$25",
+    "whatHappened": "Mastercard consolidated most consumer quality, delivery, and recurring-cancellation complaints under Reason Code 4853. Winning requires addressing the cardholder's specific sub-claim with exact timestamps and caption disclosures.",
+    "compellingEvidence": [
+      "Full itemization of the transaction (subscription vs. tip vs. PPV unlock)",
+      "Exact caption/tier description displayed to the buyer prior to payment confirmation",
+      "Server logs proving continuous vault access or custom media playback",
+      "Clear refund & cancellation policy accepted at checkout"
+    ],
+    "rebuttalTemplate": "Under Mastercard 4853 representment standards, the merchant demonstrates full digital fulfillment matching the pre-purchase description, active consumption by the cardholder's verified account, and clear recurring/no-refund terms disclosed prior to authorization.",
+    "preventionSteps": [
+      "Keep structured, objective descriptions on all subscription tiers and tip menu items",
+      "Save DM screenshots whenever fulfilling custom commissions over $50"
+    ]
+  },
+  {
+    "slug": "mastercard-4841-cancelled-recurring",
+    "network": "Mastercard",
+    "code": "4841",
+    "title": "Mastercard Cancelled Recurring Digital Subscription Disputes",
+    "category": "Subscription Renewal",
+    "summary": "Disputes where a Mastercard subscriber claims recurring billing continued after cancellation or without proper renewal notice.",
+    "creatorWinRateBenchmark": "60%–76%",
+    "responseDeadlineDays": 30,
+    "disputeFeeRange": "$15–$25",
+    "whatHappened": "Mastercard enforces strict rules for negative-option/subscription merchants (requiring clear recurring disclosures and simple online cancellation). Subscribers frequently claim they cancelled when they only logged out or deleted bookmarks.",
+    "compellingEvidence": [
+      "Audit trail proving subscription status remained ACTIVE until after the billing timestamp",
+      "Proof of electronic receipt / renewal confirmation notification",
+      "Post-billing login or media-view timestamps proving continued use of the subscription"
+    ],
+    "rebuttalTemplate": "Platform subscription audit logs confirm the cardholder never initiated cancellation prior to the renewal cycle, received transparent recurring terms at signup, and logged in to consume subscriber-only posts after the renewal charge cleared.",
+    "preventionSteps": [
+      "Remind fans they can manage renewals inside Account Billing rather than calling their bank",
+      "Maintain consistent weekly feed activity so renewals never feel unexpected"
+    ]
+  },
+  {
+    "slug": "amex-f29-card-not-present-fraud",
+    "network": "American Express",
+    "code": "F29",
+    "title": "Amex Reason Code F29: Card Not Present Fraud",
+    "category": "Fraud / Friendly Fraud",
+    "summary": "American Express cardmember denies authorizing an online creator transaction where SafeKey (3DS) was not invoked.",
+    "creatorWinRateBenchmark": "35%–55% (90%+ if Amex SafeKey authenticated)",
+    "responseDeadlineDays": 20,
+    "disputeFeeRange": "$15–$25",
+    "whatHappened": "Amex leans heavily toward its cardmembers on F29 claims unless SafeKey authentication occurred or strong prior undisputed relationship history links the cardmember's identity and IP to the account.",
+    "compellingEvidence": [
+      "American Express SafeKey authentication confirmation",
+      "Prior undisputed Amex charges on the same creator platform account",
+      "Verified email, billing ZIP/AVS match, and login IP matching cardmember's home city"
+    ],
+    "rebuttalTemplate": "Cardmember account passed AVS/CID verification, shares verified identity and IP geolocation with established undisputed platform usage, and actively consumed delivered digital media immediately upon transaction approval.",
+    "preventionSteps": [
+      "Ensure payment processor enables Amex SafeKey 2.0 on all checkouts",
+      "Watch for rapid multi-tip bursts from brand-new unverified accounts"
+    ]
+  },
+  {
+    "slug": "amex-c08-goods-services-not-received",
+    "network": "American Express",
+    "code": "C08",
+    "title": "Amex Reason Code C08: Digital Services Not Received",
+    "category": "Consumer Dispute",
+    "summary": "Amex cardmember claims paid creator subscription access or custom digital content was never provided.",
+    "creatorWinRateBenchmark": "62%–78%",
+    "responseDeadlineDays": 20,
+    "disputeFeeRange": "$15–$25",
+    "whatHappened": "Cardmember disputes non-receipt of digital media. Amex requires proof of electronic delivery to the authenticated user account agreed upon at checkout.",
+    "compellingEvidence": [
+      "Authenticated account ID + email verification timestamp",
+      "Server delivery & download/streaming confirmation logs",
+      "In-app DM confirmation showing custom media delivery"
+    ],
+    "rebuttalTemplate": "Digital media/subscription access was delivered electronically to the cardmember's authenticated platform account on the transaction date, with server playback logs confirming active access.",
+    "preventionSteps": [
+      "Keep all paid deliverables strictly inside platform-logged messages rather than external chat apps"
+    ]
+  },
+  {
+    "slug": "amex-c28-cancelled-recurring-billing",
+    "network": "American Express",
+    "code": "C28",
+    "title": "Amex Reason Code C28: Cancelled Recurring Billing",
+    "category": "Subscription Renewal",
+    "summary": "Amex cardmember claims they cancelled their monthly creator subscription prior to the disputed renewal charge.",
+    "creatorWinRateBenchmark": "58%–74%",
+    "responseDeadlineDays": 20,
+    "disputeFeeRange": "$15–$25",
+    "whatHappened": "Amex requests proof that no cancellation occurred before the charge date OR that the cardmember used the subscription benefits after the charge date.",
+    "compellingEvidence": [
+      "Subscription state log showing active auto-renew status at billing time",
+      "Clear disclosure of cancellation terms during initial checkout",
+      "Post-rebill content views or likes from the subscriber's account"
+    ],
+    "rebuttalTemplate": "No cancellation request was submitted prior to the billing date. Furthermore, platform telemetry confirms the cardmember accessed gated subscriber content subsequent to the renewal transaction.",
+    "preventionSteps": [
+      "Include transparent renewal and one-click cancellation instructions in onboarding messages"
+    ]
+  },
+  {
+    "slug": "discover-ua02-card-not-present-fraud",
+    "network": "Discover",
+    "code": "UA02",
+    "title": "Discover Reason Code UA02: Unauthorized Card-Not-Present Transaction",
+    "category": "Fraud / Friendly Fraud",
+    "summary": "Discover cardholder claims an online creator platform charge was unauthorized.",
+    "creatorWinRateBenchmark": "40%–60%",
+    "responseDeadlineDays": 20,
+    "disputeFeeRange": "$15–$25",
+    "whatHappened": "Cardholder denied making the online purchase. ProtectBuy (Discover 3DS) shifts liability; otherwise IP, AVS, CVV, and historical account usage are critical.",
+    "compellingEvidence": [
+      "Discover ProtectBuy authentication token or AVS + CID match",
+      "IP geolocation matching billing ZIP code",
+      "Account login and media streaming logs immediately following purchase"
+    ],
+    "rebuttalTemplate": "Transaction matched AVS/CID verification and originated from an IP geolocation matching the cardholder's billing region, followed by immediate authenticated digital consumption.",
+    "preventionSteps": [
+      "Require AVS ZIP + CVV match and 3DS verification on new card additions"
+    ]
+  },
+  {
+    "slug": "onlyfans-chargeback-policy",
+    "network": "Platform Policy",
+    "code": "OnlyFans",
+    "title": "OnlyFans Creator Chargeback Policy & Clawback Defense Guide",
+    "category": "Platform Playbook",
+    "summary": "How OnlyFans handles reversed fan payments, why creators see negative ledger deductions, and how to document high-risk whale transactions.",
+    "creatorWinRateBenchmark": "Platform-managed (creators can submit DM/custom context via Support)",
+    "responseDeadlineDays": 7,
+    "disputeFeeRange": "100% net earnings clawback",
+    "whatHappened": "When an OnlyFans subscriber files a bank chargeback (often months after subscribing or tipping—banks allow up to 120 days!), OnlyFans deducts your 80% payout share from your current balance and permanently bans the disputing fan account.",
+    "compellingEvidence": [
+      "Full screenshots of DM negotiations for any custom content or high-value tips ($100+)",
+      "Clear PPV unlock descriptions showing exact video length and photo counts",
+      "Immediate Support ticket linking transaction IDs if a whale threatens a refund scam in DMs"
+    ],
+    "rebuttalTemplate": "Reference Transaction ID and attach timestamped DM screenshots proving the subscriber requested specific custom media, confirmed satisfaction upon delivery, and consumed unlocked PPV assets prior to initiating a bad-faith bank reversal.",
+    "preventionSteps": [
+      "Beware 'new account whales' who drop $200–$500 in tips/PPV within 30 minutes of creating a blank account—stolen cards and friendly-fraud scammers follow this exact pattern",
+      "Keep explicit PPV descriptions accurate so buyers cannot claim 'not as described'",
+      "Diversify onto lower-fee, active-shield platforms like Fankare where automated fraud scoring blocks high-risk cards upfront"
+    ]
+  },
+  {
+    "slug": "fansly-chargeback-policy",
+    "network": "Platform Policy",
+    "code": "Fansly",
+    "title": "Fansly Chargeback Policy: How Reversals Affect Creator Payouts",
+    "category": "Platform Playbook",
+    "summary": "Complete breakdown of Fansly's chargeback deduction rules, 7-day rolling reserve, and how multi-tier clarity reduces friendly fraud.",
+    "creatorWinRateBenchmark": "Platform-managed via Select Media LLC billing logs",
+    "responseDeadlineDays": 7,
+    "disputeFeeRange": "100% creator share deducted from pending/available balance",
+    "whatHappened": "When a subscriber disputes a `SELECT MEDIA LLC` charge with their bank, Fansly bans the buyer account and deducts the reversed creator share from your ledger.",
+    "compellingEvidence": [
+      "Exact subscription tier benefit list proving promised perks match feed cadence",
+      "In-platform DM logs for custom commissions and tip-menu redemptions",
+      "Notice in bio reminding fans that Fansly appears as 'SELECT MEDIA LLC' on bank statements"
+    ],
+    "rebuttalTemplate": "Subscriber enrolled in clearly itemized tier benefits, received full vault access and custom DM deliverables on-platform, and acknowledged receipt prior to disputing the SELECT MEDIA LLC descriptor.",
+    "preventionSteps": [
+      "Explicitly tell new subscribers in your automated Welcome DM that charges appear as 'SELECT MEDIA LLC'—a huge percentage of adult chargebacks happen simply because a spouse or forgetful fan didn't recognize the corporate name!",
+      "Don't leave upper subscription tiers ($30–$50/mo) un-updated while only posting to lower tiers"
+    ]
+  },
+  {
+    "slug": "ccbill-epoch-segpay-dispute-rules",
+    "network": "High-Risk Processor",
+    "code": "MCC-5967",
+    "title": "CCBill, Segpay & Epoch Chargeback Thresholds (MCC 5967 Guide)",
+    "category": "Processor Playbook",
+    "summary": "How adult payment processors monitor the Visa 0.9% / Mastercard 1.0% dispute ratio ceilings under MCC 5967 and why platform-level fraud shields matter.",
+    "creatorWinRateBenchmark": "Pre-dispute RDR / Ethoca alerts deflect 40%–70% before hitting ratio",
+    "responseDeadlineDays": 10,
+    "disputeFeeRange": "$25–$50 high-risk dispute / RDR handling fees",
+    "whatHappened": "Adult platforms process cards under High-Risk Merchant Category Code 5967 (Direct Marketing — Inbound Teleservices), which carries mandatory annual Visa/Mastercard registration fees ($950–$1,000+/yr per acquirer) and strict ~0.9% dispute ratio ceilings. That's why legacy platforms pass harsh clawbacks or 20%–40% cuts onto creators.",
+    "compellingEvidence": [
+      "Verifi Order Insight / Rapid Dispute Resolution (RDR) & Ethoca Consumer Clarity transaction metadata",
+      "3DS2 authentication + KYC age/identity linkage",
+      "Granular byte-level video/photo delivery telemetry"
+    ],
+    "rebuttalTemplate": "Transaction processed under compliant MCC 5967 controls with verified 18+ account authentication, explicit recurring/digital-delivery consent, and recorded media consumption telemetry.",
+    "preventionSteps": [
+      "Never coach fans to pay via mainstream SFW apps (CashApp, Venmo, PayPal, Ko-fi) for 18+ content—account shutdowns and 100% fund seizures are routine",
+      "Use creator platforms with built-in pre-checkout velocity & BIN risk scoring like Fankare"
+    ]
+  },
+  {
+    "slug": "patreon-stripe-paypal-creator-chargebacks",
+    "network": "Platform Policy",
+    "code": "Stripe / PayPal",
+    "title": "Stripe, PayPal & Ko-fi Chargebacks for Creators: Hidden Doxxing & Fee Risks",
+    "category": "Processor Playbook",
+    "summary": "Why accepting tips or memberships directly on PayPal, Stripe, Fourthwall, or Ko-fi exposes creators to $15–$20 non-refundable dispute fees and real-name leaks.",
+    "creatorWinRateBenchmark": "30%–55% (merchant bears 100% of $15–$20 fee even when winning on some tiers)",
+    "responseDeadlineDays": 10,
+    "disputeFeeRange": "$15–$20 non-refundable dispute fee per claim",
+    "whatHappened": "When you act as your own Merchant of Record on Stripe or PayPal, a troll who sends ten $5 tips using a disputed card can hit you with TEN separate $15 dispute fees ($150 in penalties on $50 of tips!)—and PayPal dispute portals can expose your legal business name or address if not shielded by an anonymous LLC.",
+    "compellingEvidence": [
+      "Complete digital download IP + timestamp log",
+      "Terms of sale accepted prior to checkout",
+      "Customer communication confirming identity and intent"
+    ],
+    "rebuttalTemplate": "Digital membership/tip was completed by an authenticated user with verified IP/email match and full access granted immediately upon checkout.",
+    "preventionSteps": [
+      "Never connect a personal-name PayPal account to public creator tip jars",
+      "Route fan monetization through dedicated Merchant-of-Record creator platforms like Fankare so your legal name, home address, and bank account stay 100% insulated from fans"
+    ]
+  }
+]
