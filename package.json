@@ -1,5 +1,5 @@
 {
-  "name": "mcc5967-chargeback-templates",
+  "name": "@fankare/mcc5967-chargeback-templates",
   "version": "1.0.0",
   "description": "Open-source MCC 5967 digital creator chargeback rebuttal templates, Visa Compelling Evidence 3.0 (10.4) & Mastercard 4837/4853 dispute packet generator, and friendly-fraud risk scorer.",
   "type": "module",
